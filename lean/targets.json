@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-004042-BD8B-ExactWeakLimitedAugmentedZarankiewiczNumbers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the three exact values\n$$z_{wL}(5,3),\\qquad z_{wL}(6,3),\\qquad z_{wL}(15,6).$$\nHere $z_{wL}(m,n)$ is the largest total number $|E_1|+|E_2|$ of edges of a weakly admissible limited augmented bipartite graph with $m$ row vertices and $n$ column vertices.\n\nFor each of the three dimensions, give a numerical value, exhibit a weakly admissible limited graph attaining it, and prove that every weakly admissible limited graph of that dimension has at most that many edges. The paper establishes the lower bounds $10$, $12$, and $44$, respectively.\n\nThe Lean target expresses these three exact-value specifications with natural number witnesses. For each witness it requires attainment and a universal upper bound over the entire admissible class. An answer must identify the three numbers explicitly.",
+          "title": "Exact weak limited augmented Zarankiewicz numbers in three small cases",
+          "value": "The three exact maxima would quantify how much augmenting a bipartite graph with a maximum four-cycle-free one-edge set can increase the total edge count under weak admissibility. These values also give lower bounds for the corresponding maximal biquadratic sum-of-squares ranks."
+        },
+        "zh": {
+          "statement": "确定以下三个准确值\n$$z_{wL}(5,3),\\qquad z_{wL}(6,3),\\qquad z_{wL}(15,6).$$\n这里 $z_{wL}(m,n)$ 是有 $m$ 个行顶点和 $n$ 个列顶点的弱容许受限增广二分图的最大总边数 $|E_1|+|E_2|$。\n\n对每组维数，给出具体数值，构造一个达到该值的弱容许受限图，并证明同维数的每个弱容许受限图的总边数都至多为该值。论文分别证明了下界 $10$、$12$ 和 $44$。\n\nLean 目标将三个准确值写为自然数见证，逐一要求可达性和对全部可行图成立的上界。解答应明确给出三个数值。",
+          "title": "三组小维数的弱受限增广 Zarankiewicz 数的准确值",
+          "value": "三个准确的极大值将量化在一边集已达无四环极值时，弱容许增广还能增加多少总边数。这些数值同时给出相应维数下最大双二次平方和秩的下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Liqun Qi",
+          "Chunfeng Cui",
+          "Yi Xu"
+        ],
+        "locator": "Section Nine, Open Problem Four, page thirty-three, in the fourth preprint version. This entry covers the three explicitly named dimensions.",
+        "path": "README.md",
+        "prior_credit": "Liqun Qi, Chunfeng Cui, and Yi Xu posed the exact-value question and established the three lower bounds in Theorems Eleven, Fourteen, and Seventeen of the same preprint.",
+        "revision": "c5a4b4f702260874a036dd53c34309d7f43f0211",
+        "sha256": "a9fdcbf50ea9d863eeedef0b3feaebff91da6f3ca10db6c836cd847b3d082b31"
+      },
+      "state": "preparing",
+      "target_digest": "2ebb7cc1330640f2a7cc26742e343d9a1c28b1af232225572f7074eb69401d35"
+    }
+  }
 }
