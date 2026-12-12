@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take row and column vertex sets $S=[m]$ and $T=[n]$, with $m\\ge n\\ge 2$. A cell is an element of $S\\times T$. A one-edge is a cell in $E_1$. A two-edge in $E_2$ has two distinct half-cells $(i,j)$ and $(k,l)$, and is nondegenerate when $i\\ne k$ and $j\\ne l$. Two-edges sharing a row or sharing a column internally are allowed. A cell is occupied if it is a one-edge or a half of some two-edge.",
+      "id": "grid-and-edge-kinds",
+      "lean_fragment": "  let Cell (m n : ℕ) := Fin m × Fin n\n  let TwoEdge (m n : ℕ) := Cell m n × Cell m n\n  let halves {m n : ℕ} (e : TwoEdge m n) : Finset (Cell m n) :=\n    {e.1, e.2}\n  let opposite {m n : ℕ} (e : TwoEdge m n) : Finset (Cell m n) :=\n    {(e.1.1, e.2.2), (e.2.1, e.1.2)}\n  let nondegenerate {m n : ℕ} (e : TwoEdge m n) : Prop :=\n    e.1.1 ≠ e.2.1 ∧ e.1.2 ≠ e.2.2\n  let occupied {m n : ℕ} (one : Finset (Cell m n)) (two : Finset (TwoEdge m n))\n      (c : Cell m n) : Prop :=\n    c ∈ one ∨ ∃ e ∈ two, c ∈ halves e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- **Simplicity.** The halves of two-edges are disjoint from $E_1$, and distinct two-edges have disjoint halves.",
+      "id": "simplicity",
+      "lean_fragment": "  let simple {m n : ℕ} (one : Finset (Cell m n)) (two : Finset (TwoEdge m n)) : Prop :=\n    (∀ e ∈ two, e.1 ≠ e.2 ∧ Disjoint (halves e) one) ∧\n      ∀ e ∈ two, ∀ f ∈ two, e ≠ f → Disjoint (halves e) (halves f)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- **Four-cycle freeness and limitedness.** There are no two distinct rows and two distinct columns whose four cells all lie in $E_1$. The set $E_1$ has maximum cardinality among all four-cycle-free one-edge sets on $S\\times T$, so $|E_1|=z(m,n)$.",
+      "id": "four-cycle-and-limitedness",
+      "lean_fragment": "  let fourCycleFree {m n : ℕ} (one : Finset (Cell m n)) : Prop :=\n    ∀ i k : Fin m, ∀ j l : Fin n, i ≠ k → j ≠ l →\n      ¬ ((i, j) ∈ one ∧ (i, l) ∈ one ∧ (k, j) ∈ one ∧ (k, l) ∈ one)\n  let limited {m n : ℕ} (one : Finset (Cell m n)) : Prop :=\n    fourCycleFree one ∧\n      ∀ other : Finset (Cell m n), fourCycleFree other → other.card ≤ one.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- **Dependencies.** The opposite cells of a nondegenerate two-edge $e$ with halves $(i,j)$ and $(k,l)$ are $(i,l)$ and $(k,j)$. There is an arc $e\\to f$ between distinct nondegenerate two-edges when both opposite cells of $e$ are occupied and at least one is a half of $f$. Every directed cycle must be of length two with complementary edges, whose halves are exactly each other's opposite cells.",
+      "id": "dependency-and-cycles",
+      "lean_fragment": "  let complementary {m n : ℕ} (e f : TwoEdge m n) : Prop :=\n    nondegenerate e ∧ nondegenerate f ∧ halves f = opposite e\n  let dependency {m n : ℕ} (one : Finset (Cell m n)) (two : Finset (TwoEdge m n))\n      (e f : TwoEdge m n) : Prop :=\n    e ∈ two ∧ f ∈ two ∧ e ≠ f ∧ nondegenerate e ∧ nondegenerate f ∧\n      (∀ c ∈ opposite e, occupied one two c) ∧\n      ∃ c ∈ halves f, c ∈ opposite e\n  let wTwo {m n : ℕ} (one : Finset (Cell m n)) (two : Finset (TwoEdge m n)) : Prop :=\n    ∀ k : ℕ, 2 ≤ k → ∀ cycle : Fin k → TwoEdge m n,\n      Function.Injective cycle →\n      (∀ i : Fin k, dependency one two (cycle i) (cycle (finRotate k i))) →\n      k = 2 ∧ ∀ i : Fin k, complementary (cycle i) (cycle (finRotate k i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- **Opposite one-edges.** A nondegenerate two-edge cannot have both opposite cells in $E_1$.",
+      "id": "opposite-one-edges",
+      "lean_fragment": "  let wTwoPrime {m n : ℕ} (one : Finset (Cell m n)) (two : Finset (TwoEdge m n)) : Prop :=\n    ∀ e ∈ two, nondegenerate e → ¬ ∀ c ∈ opposite e, c ∈ one",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- **Vertex-disjoint pairs.** For an edge $e$, let $S(e)$ and $T(e)$ be its incident rows and columns. If $e$ and $f$ share neither a row nor a column and at least one is a two-edge, at least one cell in $(S(e)\\times T(f))\\cup(S(f)\\times T(e))$ must be unoccupied.",
+      "id": "vertex-disjoint-pairs",
+      "lean_fragment": "  let vertexDisjoint {m n : ℕ} (A B : Finset (Cell m n)) : Prop :=\n    Disjoint (A.image Prod.fst) (B.image Prod.fst) ∧\n      Disjoint (A.image Prod.snd) (B.image Prod.snd)\n  let crossCells {m n : ℕ} (A B : Finset (Cell m n)) : Finset (Cell m n) :=\n    (A.image Prod.fst).product (B.image Prod.snd) ∪\n      (B.image Prod.fst).product (A.image Prod.snd)\n  let wThree {m n : ℕ} (one : Finset (Cell m n)) (two : Finset (TwoEdge m n)) : Prop :=\n    (∀ c ∈ one, ∀ e ∈ two, vertexDisjoint {c} (halves e) →\n      ∃ q ∈ crossCells {c} (halves e), ¬ occupied one two q) ∧\n    (∀ e ∈ two, ∀ f ∈ two, e ≠ f → vertexDisjoint (halves e) (halves f) →\n      ∃ q ∈ crossCells (halves e) (halves f), ¬ occupied one two q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the three exact values\n$$z_{wL}(5,3),\\qquad z_{wL}(6,3),\\qquad z_{wL}(15,6).$$\nHere $z_{wL}(m,n)$ is the largest total number $|E_1|+|E_2|$ of edges of a weakly admissible limited augmented bipartite graph with $m$ row vertices and $n$ column vertices.\n\nFor each of the three dimensions, give a numerical value, exhibit a weakly admissible limited graph attaining it, and prove that every weakly admissible limited graph of that dimension has at most that many edges. The paper establishes the lower bounds $10$, $12$, and $44$, respectively.\n\nThe Lean target expresses these three exact-value specifications with natural number witnesses. For each witness it requires attainment and a universal upper bound over the entire admissible class. An answer must identify the three numbers explicitly.",
+      "id": "three-exact-maxima",
+      "lean_fragment": "  let weakLimited {m n : ℕ} (one : Finset (Cell m n)) (two : Finset (TwoEdge m n)) : Prop :=\n    simple one two ∧ limited one ∧ wTwo one two ∧ wTwoPrime one two ∧ wThree one two\n  let exactValue (m n value : ℕ) : Prop :=\n    (∃ (one : Finset (Cell m n)) (two : Finset (TwoEdge m n)),\n      weakLimited one two ∧ one.card + two.card = value) ∧\n    (∀ (one : Finset (Cell m n)) (two : Finset (TwoEdge m n)),\n      weakLimited one two → one.card + two.card ≤ value)\n  ∃ a b c : ℕ,\n    10 ≤ a ∧ exactValue 5 3 a ∧\n    12 ≤ b ∧ exactValue 6 3 b ∧\n    44 ≤ c ∧ exactValue 15 6 c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c5a4b4f702260874a036dd53c34309d7f43f0211",
+  "reading": {
+    "en": {
+      "contribution": "For five rows and three columns, six rows and three columns, and fifteen rows and six columns, give an explicit maximum, a graph attaining it, and an upper bound for every weakly admissible limited augmented graph of that size.",
+      "credit": "Liqun Qi, Chunfeng Cui, and Yi Xu posed the exact-value question and proved lower bounds of ten, twelve, and forty-four in their fourth preprint version.",
+      "motivation": "The exact weak limited augmented Zarankiewicz numbers measure how many edges can be added under weak admissibility once the one-edge graph reaches the classical four-cycle-free maximum.",
+      "statement": "Determine the three exact values\n$$z_{wL}(5,3),\\qquad z_{wL}(6,3),\\qquad z_{wL}(15,6).$$\nHere $z_{wL}(m,n)$ is the largest total number $|E_1|+|E_2|$ of edges of a weakly admissible limited augmented bipartite graph with $m$ row vertices and $n$ column vertices.\n\nFor each of the three dimensions, give a numerical value, exhibit a weakly admissible limited graph attaining it, and prove that every weakly admissible limited graph of that dimension has at most that many edges. The paper establishes the lower bounds $10$, $12$, and $44$, respectively.\n\nThe Lean target expresses these three exact-value specifications with natural number witnesses. For each witness it requires attainment and a universal upper bound over the entire admissible class. An answer must identify the three numbers explicitly.",
+      "title": "Exact weak limited augmented Zarankiewicz numbers in three small cases"
+    },
+    "zh": {
+      "contribution": "分别求五行三列、六行三列和十五行六列的准确最大边数，给出达到该值的图，并证明同维的每个弱容许受限增广图都满足该上界。",
+      "credit": "Liqun Qi、Chunfeng Cui 和 Yi Xu 在第四版预印本中提出准确值问题，并分别证明了十、十二和四十四这三个下界。",
+      "motivation": "弱受限增广 Zarankiewicz 数衡量一边集达到经典无四环极值时，在弱容许条件下总边数能增加多少。",
+      "statement": "确定以下三个准确值\n$$z_{wL}(5,3),\\qquad z_{wL}(6,3),\\qquad z_{wL}(15,6).$$\n这里 $z_{wL}(m,n)$ 是有 $m$ 个行顶点和 $n$ 个列顶点的弱容许受限增广二分图的最大总边数 $|E_1|+|E_2|$。\n\n对每组维数，给出具体数值，构造一个达到该值的弱容许受限图，并证明同维数的每个弱容许受限图的总边数都至多为该值。论文分别证明了下界 $10$、$12$ 和 $44$。\n\nLean 目标将三个准确值写为自然数见证，逐一要求可达性和对全部可行图成立的上界。解答应明确给出三个数值。",
+      "title": "三组小维数的弱受限增广 Zarankiewicz 数的准确值"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-004042-BD8B-ExactWeakLimitedAugmentedZarankiewiczNumbers",
+  "review_scope": {
+    "boundary_cases": "Two-edge halves must differ. A single shared row or column is allowed within a two-edge. Shared vertices between edges exclude that pair from the vacancy test. The dependency graph allows complementary two-cycles.",
+    "correspondence": {
+      "conclusion": "Each proposed value is attained by a feasible graph and bounds the size of every feasible graph of those dimensions. The written answer must explicitly identify each value.",
+      "correspondence": "The target uses the general row-to-column rule for cross-cells and the vacancy requirement confirmed by the worked examples. The dependency arc follows Definition Three, with both opposite cells of the source occupied.",
+      "definitions": "Pages two and five through eight define the grid, edge kinds, simplicity, limitedness, occupied cells, dependencies, and cross-cells. The target represents them by finite index sets and finite edge sets.",
+      "hypotheses": "The attainment and upper-bound clauses apply to the same weakly admissible limited class. The first, second, and third proposed values satisfy their respective lower bounds in the source.",
+      "reviewer": "site-review-Oq5oOpbM8pfbXRhn_U6ZmXaQj4Zn3jpbLF9TO2Ocqsg",
+      "scope": "The source item covers the three separately named dimensions within Open Problem Four. The paper also mentions other small dimensions without specifying a range or list. Open Problems One through Three address separate graph and irreducibility questions.",
+      "source_statement": "Section Nine, Open Problem Four, printed and PDF page thirty-three of the fourth preprint, explicitly asks for the exact values at the three grids entered here."
+    },
+    "dependencies": "The formal target imports Mathlib and defines the graph predicates locally. The three source lower bounds support the bound clauses. The fixed team result for Open Problem Two concerns long dependency cycles and irreducibility and has a different conclusion.",
+    "domains": "Natural numbers give the three candidate sizes. Finite indices give five rows and three columns, six rows and three columns, and fifteen rows and six columns. All satisfy the dimensions convention in the introduction.",
+    "nonvacuity": "The three published constructions give feasible graphs at the stated bounds. The universal upper bound and an attaining graph establish uniqueness of the optimum. An abstract finite-maximum proof can inhabit the Lean proposition, so numerical values must also appear in the proposed answer.",
+    "preparer": "site-publication-c5a4b4f702260874a036dd53c34309d7f43f0211",
+    "reviewer": "site-review-Oq5oOpbM8pfbXRhn_U6ZmXaQj4Zn3jpbLF9TO2Ocqsg",
+    "source_sha256": "a9fdcbf50ea9d863eeedef0b3feaebff91da6f3ca10db6c836cd847b3d082b31",
+    "target_digest": "2ebb7cc1330640f2a7cc26742e343d9a1c28b1af232225572f7074eb69401d35"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Liqun Qi",
+      "Chunfeng Cui",
+      "Yi Xu"
+    ],
+    "locator": "Section Nine, Open Problem Four, page thirty-three, in the fourth preprint version. This entry covers the three explicitly named dimensions.",
+    "path": "README.md",
+    "prior_credit": "Liqun Qi, Chunfeng Cui, and Yi Xu posed the exact-value question and established the three lower bounds in Theorems Eleven, Fourteen, and Seventeen of the same preprint.",
+    "revision": "c5a4b4f702260874a036dd53c34309d7f43f0211",
+    "sha256": "a9fdcbf50ea9d863eeedef0b3feaebff91da6f3ca10db6c836cd847b3d082b31"
+  },
+  "source_digest": "a9fdcbf50ea9d863eeedef0b3feaebff91da6f3ca10db6c836cd847b3d082b31",
+  "sources": {
+    "README.md": {
+      "sha256": "a9fdcbf50ea9d863eeedef0b3feaebff91da6f3ca10db6c836cd847b3d082b31"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Cell (m n : ℕ) := Fin m × Fin n\n  let TwoEdge (m n : ℕ) := Cell m n × Cell m n\n  let halves {m n : ℕ} (e : TwoEdge m n) : Finset (Cell m n) :=\n    {e.1, e.2}\n  let opposite {m n : ℕ} (e : TwoEdge m n) : Finset (Cell m n) :=\n    {(e.1.1, e.2.2), (e.2.1, e.1.2)}\n  let nondegenerate {m n : ℕ} (e : TwoEdge m n) : Prop :=\n    e.1.1 ≠ e.2.1 ∧ e.1.2 ≠ e.2.2\n  let occupied {m n : ℕ} (one : Finset (Cell m n)) (two : Finset (TwoEdge m n))\n      (c : Cell m n) : Prop :=\n    c ∈ one ∨ ∃ e ∈ two, c ∈ halves e\n  let simple {m n : ℕ} (one : Finset (Cell m n)) (two : Finset (TwoEdge m n)) : Prop :=\n    (∀ e ∈ two, e.1 ≠ e.2 ∧ Disjoint (halves e) one) ∧\n      ∀ e ∈ two, ∀ f ∈ two, e ≠ f → Disjoint (halves e) (halves f)\n  let fourCycleFree {m n : ℕ} (one : Finset (Cell m n)) : Prop :=\n    ∀ i k : Fin m, ∀ j l : Fin n, i ≠ k → j ≠ l →\n      ¬ ((i, j) ∈ one ∧ (i, l) ∈ one ∧ (k, j) ∈ one ∧ (k, l) ∈ one)\n  let limited {m n : ℕ} (one : Finset (Cell m n)) : Prop :=\n    fourCycleFree one ∧\n      ∀ other : Finset (Cell m n), fourCycleFree other → other.card ≤ one.card\n  let complementary {m n : ℕ} (e f : TwoEdge m n) : Prop :=\n    nondegenerate e ∧ nondegenerate f ∧ halves f = opposite e\n  let dependency {m n : ℕ} (one : Finset (Cell m n)) (two : Finset (TwoEdge m n))\n      (e f : TwoEdge m n) : Prop :=\n    e ∈ two ∧ f ∈ two ∧ e ≠ f ∧ nondegenerate e ∧ nondegenerate f ∧\n      (∀ c ∈ opposite e, occupied one two c) ∧\n      ∃ c ∈ halves f, c ∈ opposite e\n  let wTwo {m n : ℕ} (one : Finset (Cell m n)) (two : Finset (TwoEdge m n)) : Prop :=\n    ∀ k : ℕ, 2 ≤ k → ∀ cycle : Fin k → TwoEdge m n,\n      Function.Injective cycle →\n      (∀ i : Fin k, dependency one two (cycle i) (cycle (finRotate k i))) →\n      k = 2 ∧ ∀ i : Fin k, complementary (cycle i) (cycle (finRotate k i))\n  let wTwoPrime {m n : ℕ} (one : Finset (Cell m n)) (two : Finset (TwoEdge m n)) : Prop :=\n    ∀ e ∈ two, nondegenerate e → ¬ ∀ c ∈ opposite e, c ∈ one\n  let vertexDisjoint {m n : ℕ} (A B : Finset (Cell m n)) : Prop :=\n    Disjoint (A.image Prod.fst) (B.image Prod.fst) ∧\n      Disjoint (A.image Prod.snd) (B.image Prod.snd)\n  let crossCells {m n : ℕ} (A B : Finset (Cell m n)) : Finset (Cell m n) :=\n    (A.image Prod.fst).product (B.image Prod.snd) ∪\n      (B.image Prod.fst).product (A.image Prod.snd)\n  let wThree {m n : ℕ} (one : Finset (Cell m n)) (two : Finset (TwoEdge m n)) : Prop :=\n    (∀ c ∈ one, ∀ e ∈ two, vertexDisjoint {c} (halves e) →\n      ∃ q ∈ crossCells {c} (halves e), ¬ occupied one two q) ∧\n    (∀ e ∈ two, ∀ f ∈ two, e ≠ f → vertexDisjoint (halves e) (halves f) →\n      ∃ q ∈ crossCells (halves e) (halves f), ¬ occupied one two q)\n  let weakLimited {m n : ℕ} (one : Finset (Cell m n)) (two : Finset (TwoEdge m n)) : Prop :=\n    simple one two ∧ limited one ∧ wTwo one two ∧ wTwoPrime one two ∧ wThree one two\n  let exactValue (m n value : ℕ) : Prop :=\n    (∃ (one : Finset (Cell m n)) (two : Finset (TwoEdge m n)),\n      weakLimited one two ∧ one.card + two.card = value) ∧\n    (∀ (one : Finset (Cell m n)) (two : Finset (TwoEdge m n)),\n      weakLimited one two → one.card + two.card ≤ value)\n  ∃ a b c : ℕ,\n    10 ≤ a ∧ exactValue 5 3 a ∧\n    12 ≤ b ∧ exactValue 6 3 b ∧\n    44 ≤ c ∧ exactValue 15 6 c\n",
+    "state": "preparing",
+    "target_digest": "2ebb7cc1330640f2a7cc26742e343d9a1c28b1af232225572f7074eb69401d35"
+  },
+  "target_id": "proposition"
+}

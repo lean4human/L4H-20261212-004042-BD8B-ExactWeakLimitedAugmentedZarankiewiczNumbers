@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A common row or a common column within a two-edge is allowed. An identical pair of halves is excluded by the simplicity check.",
+      "clause": "grid-and-edge-kinds",
+      "conclusion": "The two coordinate inequalities define nondegeneracy. Requiring the halves to differ permits sharing exactly one coordinate.",
+      "definitions": "A cell is a row and column pair. A cell is occupied when it is a one-edge or one of the halves of a selected two-edge.",
+      "dependencies": "The Lean finite indices index the same number of rows and columns as the paper. Relabeling the indices preserves all edge conditions.",
+      "hypotheses": "The preprint assumes at least two columns and at least as many rows. Each of the three numeral pairs satisfies these inequalities.",
+      "nonvacuity": "The dimensions admit both degenerate and nondegenerate pairs of distinct cells. The first lower-bound construction uses row-degenerate edges.",
+      "quantifiers": "For each selected dimension the rows and columns are independent finite vertex sets. A two-edge uses two cells of that grid.",
+      "scope_and_credit": "The domains and edge kinds come from page two and Section Two point one of the fourth preprint, written by Qi, Cui, and Xu.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both orientations of the same physical two-edge cannot be selected together, since they have the same nonempty set of halves.",
+      "clause": "simplicity",
+      "conclusion": "Every occupied cell belongs to at most one graph edge. Reversing a pair of halves preserves the graph and its count.",
+      "definitions": "A two-edge is stored as an ordered pair of cells. Halves are treated as a set when checking for overlap.",
+      "dependencies": "Disjointness is tested on entire row-column cells. Sharing one incident vertex across otherwise distinct cells is permitted by simplicity.",
+      "hypotheses": "Each two-edge must have distinct halves. A pairwise disjointness test applies to distinct elements of the two-edge set.",
+      "nonvacuity": "The no-overlap constraints permit the empty two-edge set, and the source provides examples with both kinds of edges present.",
+      "quantifiers": "Each selected two-edge is checked against the one-edge set, and every pair of distinct selected two-edges is checked for disjoint halves.",
+      "scope_and_credit": "Page six names this simplicity condition. The half inequality also implements the last restriction on edge kinds from Section Two point one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated row or column indices are excluded from the cycle test. Distinct one-edge sets tied for maximum cardinality are all allowed.",
+      "clause": "four-cycle-and-limitedness",
+      "conclusion": "The chosen set is four-cycle-free and bounds all four-cycle-free competitor sizes from above. This expresses equality with the classical maximum.",
+      "definitions": "The classical Zarankiewicz number is the greatest size of a four-cycle-free one-edge set at the given dimensions.",
+      "dependencies": "The size comparison for limitedness uses only the four-cycle test and grid dimensions. Two-edge restrictions apply separately to the chosen augmentation.",
+      "hypotheses": "Both the chosen one-edge set and each competitor in the size comparison must pass the one-edge four-cycle test.",
+      "nonvacuity": "There are finitely many one-edge sets and the empty set passes the four-cycle condition, so there is at least one maximum-size set.",
+      "quantifiers": "The cycle test ranges over two distinct rows and two distinct columns. The size comparison ranges over every four-cycle-free one-edge set on that grid.",
+      "scope_and_credit": "The classical maximum is defined on page two and limitedness on page six. The same one-edge condition appears as the first weak condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The arc test forbids self-loops. Degenerate edges can occupy cells, and they are excluded from the dependency graph as vertices.",
+      "clause": "dependency-and-cycles",
+      "conclusion": "Any simple directed cycle has length two and joins complementary edges. The cyclic successor checks the last-to-first arc as well.",
+      "definitions": "Opposite cells exchange the columns of the halves of a nondegenerate two-edge. Complementarity requires each edge to use the opposite cells of the other.",
+      "dependencies": "Swapping columns twice returns the original halves. Testing the complementary relation along the cyclic successor also checks both directions of a two-cycle.",
+      "hypotheses": "Both opposite cells of the source edge must be occupied and at least one must be a half of the destination edge. Both endpoints are nondegenerate.",
+      "nonvacuity": "The first named construction has no nondegenerate two-edges. The second named construction exercises the allowed complementary two-cycle.",
+      "quantifiers": "The arc predicate checks ordered pairs of distinct selected nondegenerate edges. The cycle test checks every injective cyclic enumeration of length at least two.",
+      "scope_and_credit": "Definitions Two and Three on page seven and the second weak condition on page six govern the arc and cycle tests. The construction discussion on page twenty-three inconsistently describes the arc direction and omits an occupancy premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition imposes no test on a degenerate two-edge. An empty opposite cell satisfies the prohibition for a nondegenerate edge.",
+      "clause": "opposite-one-edges",
+      "conclusion": "The two opposite cells cannot simultaneously be one-edges. This allows both to be occupied if at least one is a half of a two-edge and the other weak conditions hold.",
+      "definitions": "The same opposite-cell set used for dependencies is tested here for membership in the one-edge set.",
+      "dependencies": "This check is independent of the existence of an outgoing dependency arc. It examines one-edge membership directly.",
+      "hypotheses": "The selected two-edge must be nondegenerate. This ensures that its opposite cells are distinct.",
+      "nonvacuity": "Complementary two-edges in the second construction occupy each other’s opposite cells and still satisfy this separate requirement.",
+      "quantifiers": "The prohibition checks every selected nondegenerate two-edge and its two opposite cells.",
+      "scope_and_credit": "This is the primed second weak condition in Definition One on page six, also described in Remark Six on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edge that shares a row or column with the other is outside the test. A shared row within a two-edge contributes a single row to its incident vertex set.",
+      "clause": "vertex-disjoint-pairs",
+      "conclusion": "At least one cross-cell is unoccupied for each qualifying pair. The existence of a vacancy for each pair is the admissibility condition.",
+      "definitions": "The cross-cells pair the rows of either edge with the columns of the other. The two products are united and every candidate vacancy is checked against occupancy.",
+      "dependencies": "The two products implement the general rule in Definition Four. Checking occupancy includes one-edges and halves of all selected two-edges.",
+      "hypotheses": "At least one edge is a two-edge and the pair shares neither a row nor a column. This applies whether a two-edge is degenerate or nondegenerate.",
+      "nonvacuity": "Page seventeen lists three cross-cells for a pair involving a row-degenerate edge. Pages twenty-eight and twenty-nine exhibit a pair with every cross-cell occupied and treat that as a violation.",
+      "quantifiers": "The test covers every one-edge and two-edge pair, and every distinct pair of two-edges, for which the two row sets and the two column sets are disjoint.",
+      "scope_and_credit": "The introduction, Remark Six, and the worked examples establish the direction of the third weak condition. Definition One’s introductory wording and Definition Four’s example and adjacent cell count contain inconsistencies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All three grids satisfy the source domain conditions. Several graphs may attain the same optimum, which is a unique value for each grid.",
+      "clause": "three-exact-maxima",
+      "conclusion": "Attainment gives equality to the candidate, and the universal inequality bounds every feasible graph by that candidate. The written answer must give the three numbers explicitly.",
+      "definitions": "A feasible graph obeys simplicity, limitedness and all weak conditions. Its size adds the number of one-edges to the number of two-edges, counting each pair of halves once.",
+      "dependencies": "The upper bound ranges over every eligible one-edge set and augmentation on the grid, including one-edge sets different from those in the source constructions.",
+      "hypotheses": "Admissibility is required of the attaining graph and each upper-bound competitor. The witnesses must meet the three published lower bounds in their stated order.",
+      "nonvacuity": "Theorems Eleven, Fourteen, and Seventeen furnish feasible examples meeting the respective lower bounds. The finite graph domain also permits an abstract existence proof, so numerical answers must be checked in the submission.",
+      "quantifiers": "Three natural-number witnesses correspond to the three fixed grids. For each witness the target requires an attaining pair of edge sets and then bounds every admissible pair on that grid.",
+      "scope_and_credit": "Qi, Cui, and Xu explicitly name these three cases in Open Problem Four on page thirty-three. The phrase about other small dimensions supplies no further specified grid.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c75b6a3c9fabe0523600c5daf570a559e4b6594309eab6fb8eb9cc01f96b77bb",
+  "repository": "lean4human/L4H-20261212-004042-BD8B-ExactWeakLimitedAugmentedZarankiewiczNumbers",
+  "reviewer_operation": "site-review-Oq5oOpbM8pfbXRhn_U6ZmXaQj4Zn3jpbLF9TO2Ocqsg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript contains all three named dimensions, the definition of the counted edges, the constraints on feasible augmentations, the known lower bounds, and the requested numerical values with attainment and universal upper bounds. The Lean target captures the conditions on each proposed value on the same finite class. The accompanying answer must make those values explicit. The fourth preprint’s examples resolve the vacancy direction and support the cross-cell definition. The general mention of other small dimensions is explicitly outside this entry’s named scope.",
+  "source_digest": "a9fdcbf50ea9d863eeedef0b3feaebff91da6f3ca10db6c836cd847b3d082b31",
+  "target_id": "proposition"
+}
