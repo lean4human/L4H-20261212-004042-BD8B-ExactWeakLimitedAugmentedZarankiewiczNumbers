@@ -24,6 +24,30 @@
           "value": "三个准确的极大值将量化在一边集已达无四环极值时，弱容许增广还能增加多少总边数。这些数值同时给出相应维数下最大双二次平方和秩的下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Two-edge halves must differ. A single shared row or column is allowed within a two-edge. Shared vertices between edges exclude that pair from the vacancy test. The dependency graph allows complementary two-cycles.",
+        "correspondence": {
+          "conclusion": "Each proposed value is attained by a feasible graph and bounds the size of every feasible graph of those dimensions. The written answer must explicitly identify each value.",
+          "correspondence": "The target uses the general row-to-column rule for cross-cells and the vacancy requirement confirmed by the worked examples. The dependency arc follows Definition Three, with both opposite cells of the source occupied.",
+          "definitions": "Pages two and five through eight define the grid, edge kinds, simplicity, limitedness, occupied cells, dependencies, and cross-cells. The target represents them by finite index sets and finite edge sets.",
+          "hypotheses": "The attainment and upper-bound clauses apply to the same weakly admissible limited class. The first, second, and third proposed values satisfy their respective lower bounds in the source.",
+          "reviewer": "site-review-Oq5oOpbM8pfbXRhn_U6ZmXaQj4Zn3jpbLF9TO2Ocqsg",
+          "scope": "The source item covers the three separately named dimensions within Open Problem Four. The paper also mentions other small dimensions without specifying a range or list. Open Problems One through Three address separate graph and irreducibility questions.",
+          "source_statement": "Section Nine, Open Problem Four, printed and PDF page thirty-three of the fourth preprint, explicitly asks for the exact values at the three grids entered here."
+        },
+        "dependencies": "The formal target imports Mathlib and defines the graph predicates locally. The three source lower bounds support the bound clauses. The fixed team result for Open Problem Two concerns long dependency cycles and irreducibility and has a different conclusion.",
+        "domains": "Natural numbers give the three candidate sizes. Finite indices give five rows and three columns, six rows and three columns, and fifteen rows and six columns. All satisfy the dimensions convention in the introduction.",
+        "evidence": {
+          "audit_sha256": "c05efa4d0bf4168281d300424e6f3c417ac1a76116582d2c38216de68f9b33b9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c75b6a3c9fabe0523600c5daf570a559e4b6594309eab6fb8eb9cc01f96b77bb"
+        },
+        "nonvacuity": "The three published constructions give feasible graphs at the stated bounds. The universal upper bound and an attaining graph establish uniqueness of the optimum. An abstract finite-maximum proof can inhabit the Lean proposition, so numerical values must also appear in the proposed answer.",
+        "preparer": "site-publication-c5a4b4f702260874a036dd53c34309d7f43f0211",
+        "reviewer": "site-review-Oq5oOpbM8pfbXRhn_U6ZmXaQj4Zn3jpbLF9TO2Ocqsg",
+        "source_sha256": "a9fdcbf50ea9d863eeedef0b3feaebff91da6f3ca10db6c836cd847b3d082b31",
+        "target_digest": "2ebb7cc1330640f2a7cc26742e343d9a1c28b1af232225572f7074eb69401d35"
+      },
       "source": {
         "authors": [
           "Liqun Qi",
@@ -36,7 +60,7 @@
         "revision": "c5a4b4f702260874a036dd53c34309d7f43f0211",
         "sha256": "a9fdcbf50ea9d863eeedef0b3feaebff91da6f3ca10db6c836cd847b3d082b31"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2ebb7cc1330640f2a7cc26742e343d9a1c28b1af232225572f7074eb69401d35"
     }
   }
